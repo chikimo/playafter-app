@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayAfter แอพล็อกเกมในมือถือลูก จนกว่าจะอ่านหนังสือครบเวลา</title>
+<meta name="description" content="แอพสำหรับพ่อแม่ ล็อกเกมและแอพวิดีโอในมือถือลูก อ่านหนังสือหรือทำการบ้านครบเวลาก่อน แล้วค่อยได้เล่น โหลดฟรีทั้ง Android และ iPhone ไม่มีโฆษณา">
+<link rel="canonical" href="https://chikimo.github.io/playafter-app/">
+<link rel="icon" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="PlayAfter: อ่านก่อน ค่อยเล่น">
+<meta property="og:description" content="ล็อกเกมในมือถือลูก จนกว่าจะอ่านหนังสือครบเวลา โหลดฟรีทั้ง Android และ iPhone">
+<meta property="og:url" content="https://chikimo.github.io/playafter-app/">
+<meta property="og:image" content="https://chikimo.github.io/playafter-app/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1E1B4B">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F8FAFC; color: #1E293B; font: 18px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "Leelawadee UI", sans-serif; }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.4; }
+  h3 { font-size: 1.25rem; line-height: 1.5; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .muted { color: #475569; }
+  .nb { white-space: nowrap; }
+
+  .hero { background: linear-gradient(#1E1B4B, #0B1226); color: #F8FAFC; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; padding-top: 48px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.15rem; margin-bottom: 28px; }
+  .brand img { border-radius: 12px; }
+  h1 { font-size: clamp(2.6rem, 7.5vw, 4.4rem); line-height: 1.25; }
+  .lead { margin-top: 16px; font-size: 1.2rem; color: #CBD5E1; max-width: 30em; }
+  .hero .phone { align-self: end; width: min(300px, 78%); margin: 0 auto; border: 8px solid #334155; border-bottom: 0; border-radius: 40px 40px 0 0; overflow: hidden; height: 540px; }
+
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 28px; border-radius: 999px; font-weight: 700; text-decoration: none; background: #C2410C; color: #fff; transition: background-color .15s; }
+  .btn:hover { background: #9A3412; }
+  .is-ios .android { order: 1; }
+  .fine { margin-top: 8px; font-size: 1rem; color: #CBD5E1; }
+  .tap { display: inline-block; padding: 10px 0; }
+  .hero a:not(.btn) { color: #93C5FD; }
+  a { color: #1D4ED8; text-underline-offset: 4px; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #FBBF24; outline-offset: 3px; border-radius: 6px; }
+  .btn:focus-visible { border-radius: 999px; }
+
+  section { padding: 72px 0; }
+  .steps { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .steps li { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 20px rgb(30 41 59 / .1); }
+  .steps img { width: 100%; border-bottom: 1px solid #E2E8F0; }
+  .steps div { padding: 20px 24px 26px; }
+  .steps p { margin-top: 6px; }
+
+  .plans { background: #EEF2F7; }
+  .plans dl { margin: 32px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  dt { font-weight: 700; font-size: 1.25rem; }
+  dd { margin: 8px 0 0; }
+
+  .faq { max-width: 760px; }
+  details { border-bottom: 1px solid #CBD5E1; }
+  summary { min-height: 56px; padding: 14px 0; font-weight: 700; cursor: pointer; }
+  details p { padding: 0 0 20px; }
+  .faq h2 { margin-bottom: 16px; }
+
+  .end { background: #1E1B4B; color: #F8FAFC; text-align: center; }
+  .end .stores { justify-content: center; }
+  footer { background: #0B1226; color: #CBD5E1; padding: 28px 0; font-size: 1rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+  footer a { color: #93C5FD; display: inline-block; padding: 10px 0; }
+
+  @media (max-width: 800px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; padding-top: 28px; }
+    .hero .phone { height: 360px; }
+    .steps, .plans dl { grid-template-columns: 1fr; }
+    section { padding: 52px 0; }
+    .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="brand"><img src="img/icon.png" width="48" height="48" alt="">PlayAfter</p>
+      <h1><span class="nb">อ่านก่อน</span> <span class="nb">ค่อยเล่น</span></h1>
+      <p class="lead">ล็อกเกมและแอพวิดีโอในมือถือลูกไว้ จนกว่าลูกจะอ่านหนังสือหรือทำการบ้านครบเวลา</p>
+      <div class="stores">
+        <a class="btn android" href="https://play.google.com/store/apps/details?id=com.playafter.app">โหลดบน Google Play</a>
+        <a class="btn ios" href="https://apps.apple.com/th/app/playafter-study-first/id6827987102">โหลดบน App Store</a>
+      </div>
+      <p class="fine">โหลดฟรี ไม่มีโฆษณา · <a class="tap" href="https://youtube.com/shorts/AR_bcoLBzHY">ดูวิธีใช้ 48 วินาที</a></p>
+    </div>
+    <div class="phone"><img src="img/lock.webp" width="600" height="1229" alt="หน้าจอมือถือขึ้นว่า แอพนี้ถูกล็อก ให้อ่านหนังสือหรือทำการบ้านให้ครบเวลาก่อน"></div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>ใช้ยังไง</h2>
+    <ol class="steps">
+      <li><img src="img/step-apps.webp" width="720" height="587" loading="lazy" alt="รายการแอพพร้อมสวิตช์เลือกว่าจะล็อกแอพไหน">
+        <div><h3>1. เลือกแอพที่จะล็อก</h3><p class="muted">ติดตั้งในเครื่องที่ลูกใช้ เลือกเกมหรือแอพวิดีโอ แล้วตั้ง PIN ของพ่อแม่</p></div></li>
+      <li><img src="img/step-reading.webp" width="720" height="587" loading="lazy" alt="หน้าจอกำลังนับเวลาอ่าน กล้องหน้าเห็นคนนั่งอ่านหนังสือ">
+        <div><h3>2. ลูกอ่านหนังสือหน้าเครื่อง</h3><p class="muted">กล้องหน้านับเวลาเฉพาะตอนที่เห็นใบหน้า ถ้าลูกลุกไป เวลาจะหยุดนับ</p></div></li>
+      <li><img src="img/step-confirm.webp" width="720" height="587" loading="lazy" alt="ปุ่มยืนยัน ให้เล่น 15 นาที และปุ่มปฏิเสธ ให้อ่านใหม่">
+        <div><h3>3. พ่อแม่ยืนยัน แล้วได้เล่น</h3><p class="muted">อ่านครบ 30 นาที ได้เล่น 15 นาที หมดเวลาแล้วแอพล็อกกลับเอง</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="plans">
+  <div class="wrap">
+    <h2>ใช้ฟรีได้แค่ไหน</h2>
+    <dl>
+      <div><dt>ฟรี</dt><dd>ล็อกแอพ นับเวลาอ่าน และยืนยันด้วย PIN ใช้เวลาอ่าน 30 นาที ได้เล่น 15 นาที</dd></div>
+      <div><dt>PlayAfter Plus</dt><dd>ปรับเวลาอ่านและเวลาเล่นเองได้ มีแบบรายเดือนและรายปี ทดลองฟรี 7 วัน แอพแสดงราคาก่อนสมัคร</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <div class="wrap faq">
+    <h2>คำถามที่พ่อแม่น่าจะสงสัย</h2>
+    <details><summary>ต้องติดตั้งในเครื่องไหน</summary><p>เครื่องที่ลูกใช้ ใช้ได้กับ Android 8 ขึ้นไป และ iPhone หรือ iPad ที่เป็น iOS 17 ขึ้นไป</p></details>
+    <details><summary>ล็อกแล้วลูกยังโทรหาเราได้ไหม</summary><p>ได้ PlayAfter ล็อกเฉพาะแอพที่พ่อแม่เลือก บน Android แอพโทรศัพท์และข้อความหลักของเครื่องไม่อยู่ในรายการให้ล็อก</p></details>
+    <details><summary>แอพรู้ไหมว่าลูกอ่านจริง</summary><p>กล้องบอกได้แค่ว่าลูกยังนั่งอยู่หน้าเครื่อง บอกไม่ได้ว่าอ่านเข้าใจไหม พ่อแม่จึงเป็นคนตรวจและกดยืนยันทุกครั้ง</p></details>
+    <details><summary>ลูกลบแอพหรือปิดการล็อกได้ไหม</summary><p>ทำได้ในหน้าตั้งค่าของเครื่อง ถ้าการล็อกถูกปิดไปแต่แอพยังอยู่ PlayAfter จะบอกพ่อแม่ว่าช่วงนั้นลูกใช้แอพที่ล็อกไว้นานแค่ไหน</p></details>
+    <details><summary>หน้าจอบน iPhone เหมือนในภาพไหม</summary><p>ภาพในหน้านี้มาจาก Android บน iPhone การล็อกใช้ระบบเวลาหน้าจอ (Screen Time) ของ Apple หน้าตาจึงต่างกันบ้าง แต่ขั้นตอนเหมือนกัน</p></details>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2>เริ่มจากกติกาข้อเดียว <span class="nb">อ่านก่อน ค่อยเล่น</span></h2>
+    <div class="stores">
+      <a class="btn android" href="https://play.google.com/store/apps/details?id=com.playafter.app">โหลดบน Google Play</a>
+      <a class="btn ios" href="https://apps.apple.com/th/app/playafter-study-first/id6827987102">โหลดบน App Store</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://chikimo.github.io/playafter-privacy/#th">นโยบายความเป็นส่วนตัว (Android)</a>
+    <a href="https://chikimo.github.io/playafter-privacy/ios.html#th">นโยบายความเป็นส่วนตัว (iPhone)</a>
+    <a href="mailto:support@chikimo.com">support@chikimo.com</a>
+  </div>
+</footer>
+
+<script>
+  // ?from=tiktok tells Google Play which channel sent the visitor.
+  const from = new URLSearchParams(location.search).get('from');
+  const source = /^[a-z0-9]{1,20}$/.test(from) ? from : 'web';
+  for (const a of document.querySelectorAll('.android'))
+    a.href += '&referrer=' + encodeURIComponent(`utm_source=${source}&utm_campaign=site1`);
+  if (/iPhone|iPad/.test(navigator.userAgent)) document.documentElement.classList.add('is-ios');
+</script>
+</body>
+</html>
