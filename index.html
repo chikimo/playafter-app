@@ -39,11 +39,16 @@
   .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 28px; border-radius: 999px; font-weight: 700; text-decoration: none; background: #C2410C; color: #fff; transition: background-color .15s; }
   .btn:hover { background: #9A3412; }
   .is-ios .android { order: 1; }
+  .send { margin-top: 20px; color: #CBD5E1; }
+  .send .btn { margin-top: 10px; font: inherit; font-weight: 700; background: none; color: #93C5FD; border: 2px solid #93C5FD; cursor: pointer; }
+  .send .btn:hover { background: #312E81; }
+  .send [hidden] { display: none; }
+  .send [role=status] { margin-top: 8px; overflow-wrap: anywhere; }
   .fine { margin-top: 8px; font-size: 1rem; color: #CBD5E1; }
   .tap { display: inline-block; padding: 10px 0; }
   .hero a:not(.btn) { color: #93C5FD; }
   a { color: #1D4ED8; text-underline-offset: 4px; }
-  a:focus-visible, summary:focus-visible { outline: 3px solid #FBBF24; outline-offset: 3px; border-radius: 6px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #FBBF24; outline-offset: 3px; border-radius: 6px; }
   .btn:focus-visible { border-radius: 999px; }
 
   section { padding: 72px 0; }
@@ -93,6 +98,11 @@
         <a class="btn ios" href="https://apps.apple.com/th/app/playafter-study-first/id6827987102">โหลดบน App Store</a>
       </div>
       <p class="fine">โหลดฟรี ไม่มีโฆษณา · <a class="tap" href="https://youtube.com/shorts/AR_bcoLBzHY">ดูวิธีใช้ 48 วินาที</a></p>
+      <div class="send">
+        <p>ติดตั้งในเครื่องที่ลูกใช้</p>
+        <button class="btn" type="button" hidden>ส่งลิงก์ไปเครื่องลูก</button>
+        <p role="status"></p>
+      </div>
     </div>
     <div class="phone"><img src="img/lock.webp" width="600" height="1229" alt="หน้าจอมือถือขึ้นว่า แอพนี้ถูกล็อก ให้อ่านหนังสือหรือทำการบ้านให้ครบเวลาก่อน"></div>
   </div>
@@ -163,6 +173,26 @@
   for (const a of document.querySelectorAll('.ios'))
     a.href += `?pt=129696983&ct=${source}&mt=8`;
   if (/iPhone|iPad/.test(navigator.userAgent)) document.documentElement.classList.add('is-ios');
+
+  const send = document.querySelector('.send button');
+  const status = document.querySelector('.send [role=status]');
+  const url = `${location.origin}${location.pathname}?from=${source}`;
+  send.hidden = false;
+  send.addEventListener('click', async () => {
+    status.textContent = '';
+    try {
+      if (navigator.share) return await navigator.share({ title: 'PlayAfter', url });
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+    }
+    // In-app browsers may block both sharing and copying, so the link itself is the last resort.
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'คัดลอกลิงก์แล้ว วางในแชตที่เปิดจากเครื่องลูกได้';
+    } catch {
+      status.textContent = `เปิดลิงก์นี้ในเครื่องลูก: ${url}`;
+    }
+  });
 </script>
 </body>
 </html>
