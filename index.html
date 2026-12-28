@@ -155,11 +155,13 @@
 </footer>
 
 <script>
-  // ?from=tiktok tells Google Play which channel sent the visitor.
-  const from = new URLSearchParams(location.search).get('from');
+  // ?from=tiktok tells both stores which channel sent the visitor.
+  const from = new URLSearchParams(location.search).get('from') ?? '';
   const source = /^[a-z0-9]{1,20}$/.test(from) ? from : 'web';
   for (const a of document.querySelectorAll('.android'))
     a.href += '&referrer=' + encodeURIComponent(`utm_source=${source}&utm_campaign=site1`);
+  for (const a of document.querySelectorAll('.ios'))
+    a.href += `?pt=129696983&ct=${source}&mt=8`;
   if (/iPhone|iPad/.test(navigator.userAgent)) document.documentElement.classList.add('is-ios');
 </script>
 </body>
