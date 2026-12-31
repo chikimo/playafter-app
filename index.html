@@ -35,10 +35,11 @@
   .lead { margin-top: 16px; font-size: 1.2rem; color: #CBD5E1; max-width: 30em; }
   .hero .phone { align-self: end; width: min(300px, 78%); margin: 0 auto; border: 8px solid #334155; border-bottom: 0; border-radius: 40px 40px 0 0; overflow: hidden; height: 540px; }
 
-  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .stores { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+  .stores img { height: 56px; }
+  .android img { object-fit: cover; } /* the file has empty space above and below the badge */
   .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 28px; border-radius: 999px; font-weight: 700; text-decoration: none; background: #C2410C; color: #fff; transition: background-color .15s; }
   .btn:hover { background: #9A3412; }
-  .is-ios .android { order: 1; }
   .stuck:not(:empty) { margin-top: 16px; padding: 12px 16px; border-left: 4px solid #FBBF24; background: #312E81; color: #F8FAFC; text-align: left; white-space: pre-line; }
   .send { margin-top: 20px; color: #CBD5E1; }
   .send .btn { margin-top: 10px; font: inherit; font-weight: 700; background: none; color: #93C5FD; border: 2px solid #93C5FD; cursor: pointer; }
@@ -95,8 +96,8 @@
       <h1><span class="nb">อ่านก่อน</span> <span class="nb">ค่อยเล่น</span></h1>
       <p class="lead">ล็อกเกมและแอพวิดีโอในมือถือลูกไว้ จนกว่าลูกจะอ่านหนังสือหรือทำการบ้านครบเวลา</p>
       <div class="stores">
-        <a class="btn android" href="https://play.google.com/store/apps/details?id=com.playafter.app">โหลดบน Google Play</a>
-        <a class="btn ios" href="https://apps.apple.com/th/app/playafter-study-first/id6827987102">โหลดบน App Store</a>
+        <a class="ios" href="https://apps.apple.com/th/app/playafter-study-first/id6827987102"><img src="img/app-store-th.svg" width="168" height="56" alt="ดาวน์โหลดได้ที่ App Store"></a>
+        <a class="android" href="https://play.google.com/store/apps/details?id=com.playafter.app"><img src="img/google-play-th.png" width="188" height="56" alt="ดาวน์โหลดที่ Google Play"></a>
       </div>
       <p class="stuck" role="status"></p>
       <p class="fine">โหลดฟรี ไม่มีโฆษณา · <a class="tap" href="https://youtube.com/shorts/AR_bcoLBzHY">ดูวิธีใช้ 48 วินาที</a></p>
@@ -151,8 +152,8 @@
   <div class="wrap">
     <h2>เริ่มจากกติกาข้อเดียว <span class="nb">อ่านก่อน ค่อยเล่น</span></h2>
     <div class="stores">
-      <a class="btn android" href="https://play.google.com/store/apps/details?id=com.playafter.app">โหลดบน Google Play</a>
-      <a class="btn ios" href="https://apps.apple.com/th/app/playafter-study-first/id6827987102">โหลดบน App Store</a>
+      <a class="ios" href="https://apps.apple.com/th/app/playafter-study-first/id6827987102"><img src="img/app-store-th.svg" width="168" height="56" alt="ดาวน์โหลดได้ที่ App Store"></a>
+      <a class="android" href="https://play.google.com/store/apps/details?id=com.playafter.app"><img src="img/google-play-th.png" width="188" height="56" alt="ดาวน์โหลดที่ Google Play"></a>
     </div>
     <p class="stuck" role="status"></p>
   </div>
@@ -164,6 +165,7 @@
     <a href="https://chikimo.github.io/playafter-privacy/#th">นโยบายความเป็นส่วนตัว (Android)</a>
     <a href="https://chikimo.github.io/playafter-privacy/ios.html#th">นโยบายความเป็นส่วนตัว (iPhone)</a>
     <a href="mailto:support@chikimo.com">support@chikimo.com</a>
+    <p>Apple, โลโก้ Apple และ App Store เป็นเครื่องหมายการค้าของ Apple Inc. · Google Play และโลโก้ Google Play เป็นเครื่องหมายการค้าของ Google LLC</p>
   </div>
 </footer>
 
@@ -177,7 +179,12 @@
     a.href += `?pt=129696983&ct=${source}&mt=8`;
   if (/iPhone|iPad/.test(navigator.userAgent)) document.documentElement.classList.add('is-ios');
 
-  // In-app browsers on iPhone may ignore the App Store link without any error, so explain what to do if the page is still here.
+  // Instagram and Threads on iPhone drop App Store links; their own undocumented "extbrowser" link opens the default browser, which can.
+  const app = /Barcelona/.test(navigator.userAgent) ? 'barcelona' : /Instagram/.test(navigator.userAgent) ? 'instagram' : '';
+  if (app)
+    for (const a of document.querySelectorAll('.is-ios .ios')) a.href = `${app}://extbrowser/?url=${encodeURIComponent(a.href)}`;
+
+  // Other in-app browsers may ignore the link without any error too, so explain what to do if the page is still here.
   let stuck;
   for (const a of document.querySelectorAll('.is-ios .ios'))
     a.addEventListener('click', () => {
@@ -186,7 +193,10 @@
         a.parentElement.nextElementSibling.textContent = 'App Store ไม่เปิดใช่ไหม\nเปิด App Store แล้วค้นคำว่า PlayAfter\nหรือแตะ ••• ที่มุมจอ แล้วเลือกเปิดในเบราว์เซอร์';
       }, 2500);
     });
-  document.addEventListener('visibilitychange', () => clearTimeout(stuck));
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(stuck);
+    for (const p of document.querySelectorAll('.stuck')) p.textContent = '';
+  });
 
   const send = document.querySelector('.send button');
   const status = document.querySelector('.send [role=status]');
