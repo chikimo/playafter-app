@@ -235,7 +235,11 @@
 
   // LINE opens links in its own browser unless the link carries openExternalBrowser=1.
   const link = `${location.origin}${location.pathname}?from=${source}&openExternalBrowser=1`;
-  document.querySelector('.line').href = 'https://line.me/R/share?text=' + encodeURIComponent(`ติดตั้ง PlayAfter ในเครื่องที่ลูกใช้\n${link}`);
+  const share = 'share?text=' + encodeURIComponent(`ติดตั้ง PlayAfter ในเครื่องที่ลูกใช้\n${link}`);
+  const web = `https://line.me/R/${share}`;
+  // Android in-app browsers keep line.me links on the web, so use the same intent link as the "Open LINE" button there.
+  document.querySelector('.line').href = device !== 'android' ? web
+    : `intent://${share}#Intent;scheme=line;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=jp.naver.line.android;S.browser_fallback_url=${encodeURIComponent(web)};end`;
 
   const copied = document.querySelector('.copied');
   document.querySelector('.copy').addEventListener('click', async () => {
