@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://chikimo.github.io/playafter-app/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="boNb7auIjrMFcPmNIcFNKvuBAA_vea7jWXsiORKf8Qw">
-<meta name="theme-color" content="#1E1B4B">
+<meta name="theme-color" content="#EAF6FD">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #F8FAFC; color: #1E293B; font: 18px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "Leelawadee UI", sans-serif; }
@@ -27,31 +27,42 @@
   .muted { color: #475569; }
   .nb { white-space: nowrap; }
 
-  .hero { background: linear-gradient(#1E1B4B, #0B1226); color: #F8FAFC; overflow: hidden; }
-  .hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; padding-top: 48px; }
-  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.15rem; margin-bottom: 28px; }
-  .brand img { border-radius: 12px; }
-  h1 { font-size: clamp(2.6rem, 7.5vw, 4.4rem); line-height: 1.25; }
-  .lead { margin-top: 16px; font-size: 1.2rem; color: #CBD5E1; max-width: 30em; }
-  .hero .phone { align-self: end; width: min(300px, 78%); margin: 0 auto; border: 8px solid #334155; border-bottom: 0; border-radius: 40px 40px 0 0; overflow: hidden; height: 540px; }
+  .hero { background: #EAF6FD; padding-bottom: 48px; }
+  .hero .wrap { display: grid; grid-template: "intro art" "pick art" 1fr / 1fr 1fr; gap: 24px 48px; padding-top: 40px; }
+  .intro { grid-area: intro; }
+  .pick { grid-area: pick; display: grid; gap: 12px; align-content: start; }
+  .art { grid-area: art; width: 100%; border-radius: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 16px; }
+  .brand img { border-radius: 9px; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.35; }
+  .lead { margin-top: 6px; font-size: 1.1rem; color: #334155; }
+  .pick h2 { font-size: 1.5rem; }
+  .card { background: #fff; border-radius: 20px; padding: 14px 18px; box-shadow: 0 4px 16px rgb(30 41 59 / .09); }
+  .card h3 .muted { font-weight: 400; font-size: 1rem; }
+  .card .stores { margin-top: 10px; }
+  .card .btn { width: 100%; margin-top: 10px; }
+  .card details { border: 0; }
+  .card summary { min-height: 48px; padding: 10px 0; font-weight: 400; text-align: center; text-decoration: underline; text-underline-offset: 4px; color: #1D4ED8; list-style: none; }
+  .card summary::-webkit-details-marker { display: none; }
+  .qr { width: 200px; margin: 0 auto; image-rendering: pixelated; }
+  .card .copy { font: inherit; font-weight: 700; background: none; color: #1E293B; border: 2px solid #64748B; cursor: pointer; }
+  .card .copy:hover { background: #EEF2F7; }
+  .copied { overflow-wrap: anywhere; text-align: center; }
+  .copied:not(:empty) { margin-top: 8px; }
+  .pc, .is-pc .phone, .is-ios .android, .is-android .ios { display: none; }
+  .is-pc .pc { display: revert; }
 
   .stores { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
   .stores img { height: 56px; }
   .android img { object-fit: cover; } /* the file has empty space above and below the badge */
   .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 28px; border-radius: 999px; font-weight: 700; text-decoration: none; background: #C2410C; color: #fff; transition: background-color .15s; }
   .btn:hover { background: #9A3412; }
-  .stuck:not(:empty) { margin-top: 16px; padding: 12px 16px; border-left: 4px solid #FBBF24; background: #312E81; color: #F8FAFC; text-align: left; white-space: pre-line; }
-  .send { margin-top: 20px; color: #CBD5E1; }
-  .send .btn { margin-top: 10px; font: inherit; font-weight: 700; background: none; color: #93C5FD; border: 2px solid #93C5FD; cursor: pointer; }
-  .send .btn:hover { background: #312E81; }
-  .send [hidden] { display: none; }
-  .send [role=status] { margin-top: 8px; overflow-wrap: anywhere; }
-  .fine { margin-top: 8px; font-size: 1rem; color: #CBD5E1; }
+  .stuck:not(:empty) { margin-top: 12px; padding: 12px 16px; border-left: 4px solid #FBBF24; background: #312E81; color: #F8FAFC; text-align: left; white-space: pre-line; }
   .tap { display: inline-block; padding: 10px 0; }
-  .hero a:not(.btn) { color: #93C5FD; }
   a { color: #1D4ED8; text-underline-offset: 4px; }
-  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #FBBF24; outline-offset: 3px; border-radius: 6px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 3px; border-radius: 6px; }
   .btn:focus-visible { border-radius: 999px; }
+  .end a:focus-visible, footer a:focus-visible { outline-color: #FBBF24; }
 
   section { padding: 72px 0; }
   .steps { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -59,6 +70,7 @@
   .steps img { width: 100%; border-bottom: 1px solid #E2E8F0; }
   .steps div { padding: 20px 24px 26px; }
   .steps p { margin-top: 6px; }
+  .steps + p { margin-top: 20px; }
 
   .plans { background: #EEF2F7; }
   .plans dl { margin: 32px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
@@ -68,21 +80,23 @@
   .faq { max-width: 760px; }
   details { border-bottom: 1px solid #CBD5E1; }
   summary { min-height: 56px; padding: 14px 0; font-weight: 700; cursor: pointer; }
-  details p { padding: 0 0 20px; }
+  .faq details p { padding: 0 0 20px; }
   .faq h2 { margin-bottom: 16px; }
 
   .end { background: #1E1B4B; color: #F8FAFC; text-align: center; }
   .end .stores { justify-content: center; }
+  .end .tap { margin-top: 12px; color: #93C5FD; }
   footer { background: #0B1226; color: #CBD5E1; padding: 28px 0; font-size: 1rem; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 28px; }
   footer a { color: #93C5FD; display: inline-block; padding: 10px 0; }
 
   @media (max-width: 800px) {
-    .hero .wrap { grid-template-columns: 1fr; gap: 40px; padding-top: 28px; }
-    .hero .phone { height: 360px; }
+    .hero { padding-bottom: 32px; }
+    .hero .wrap { grid-template: "intro" "art" "pick" / 1fr; gap: 14px; padding-top: 12px; }
+    .brand { margin-bottom: 8px; }
+    .art { aspect-ratio: 8 / 3; object-fit: cover; object-position: 50% 25%; }
     .steps, .plans dl { grid-template-columns: 1fr; }
     section { padding: 52px 0; }
-    .btn { width: 100%; }
   }
   @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 </style>
@@ -91,23 +105,34 @@
 
 <header class="hero">
   <div class="wrap">
-    <div>
-      <p class="brand"><img src="img/icon.png" width="48" height="48" alt="">PlayAfter</p>
+    <div class="intro">
+      <p class="brand"><img src="img/icon.png" width="36" height="36" alt="">PlayAfter</p>
       <h1><span class="nb">อ่านก่อน</span> <span class="nb">ค่อยเล่น</span></h1>
-      <p class="lead">ล็อกเกมและแอพวิดีโอในมือถือลูกไว้ จนกว่าลูกจะอ่านหนังสือหรือทำการบ้านครบเวลา</p>
-      <div class="stores">
-        <a class="ios" href="https://apps.apple.com/th/app/playafter-study-first/id6827987102"><img src="img/app-store-th.svg" width="168" height="56" alt="ดาวน์โหลดได้ที่ App Store"></a>
-        <a class="android" href="https://play.google.com/store/apps/details?id=com.playafter.app"><img src="img/google-play-th.png" width="188" height="56" alt="ดาวน์โหลดที่ Google Play"></a>
+      <p class="lead">ล็อกเกมในมือถือลูกจนอ่านครบเวลา</p>
+    </div>
+    <img class="art" src="img/reading.webp" width="1080" height="1130" alt="ภาพวาดเด็กนั่งอ่านหนังสือหน้าเครื่อง แอพกำลังนับเวลาอ่าน">
+    <div class="pick" id="device">
+      <h2><span class="phone">ลูกเล่นเกมในเครื่องไหน</span><span class="pc">ติดตั้งในเครื่องที่ลูกใช้</span></h2>
+      <div class="card">
+        <h3><span class="phone">เครื่องนี้ </span><span class="muted">โหลดฟรี ไม่มีโฆษณา</span></h3>
+        <div class="stores">
+          <a class="ios" href="https://apps.apple.com/th/app/playafter-study-first/id6827987102"><img src="img/app-store-th.svg" width="168" height="56" alt="ดาวน์โหลดได้ที่ App Store"></a>
+          <a class="android" href="https://play.google.com/store/apps/details?id=com.playafter.app"><img src="img/google-play-th.png" width="188" height="56" alt="ดาวน์โหลดที่ Google Play"></a>
+        </div>
+        <p class="stuck" role="status"></p>
       </div>
-      <p class="stuck" role="status"></p>
-      <p class="fine">โหลดฟรี ไม่มีโฆษณา · <a class="tap" href="https://youtube.com/shorts/AR_bcoLBzHY">ดูวิธีใช้ 48 วินาที</a></p>
-      <div class="send">
-        <p>ติดตั้งในเครื่องที่ลูกใช้</p>
-        <button class="btn" type="button" hidden>ส่งลิงก์ไปเครื่องลูก</button>
-        <p role="status"></p>
+      <div class="card">
+        <div class="phone">
+          <h3>อีกเครื่องหนึ่ง</h3>
+          <p class="muted">ส่งลิงก์ไปเปิดในเครื่องลูก</p>
+          <a class="btn line" href="https://line.me/R/share?text=https%3A%2F%2Fchikimo.github.io%2Fplayafter-app%2F%3FopenExternalBrowser%3D1">ส่งลิงก์เข้า LINE</a>
+        </div>
+        <details><summary><span class="phone">สแกน QR หรือคัดลอกลิงก์</span><span class="pc">สแกน QR ด้วยเครื่องลูก</span></summary>
+          <img class="qr" src="img/qr-web.webp" width="312" height="312" alt="QR ที่เปิดหน้านี้ในเครื่องลูก">
+          <button class="btn copy" type="button">คัดลอกลิงก์</button>
+          <p class="copied" role="status"></p></details>
       </div>
     </div>
-    <div class="phone"><img src="img/lock.webp" width="600" height="1229" alt="หน้าจอมือถือขึ้นว่า แอพนี้ถูกล็อก ให้อ่านหนังสือหรือทำการบ้านให้ครบเวลาก่อน"></div>
   </div>
 </header>
 
@@ -123,6 +148,7 @@
       <li><img src="img/step-confirm.webp" width="720" height="587" loading="lazy" alt="ปุ่มยืนยัน ให้เล่น 15 นาที และปุ่มปฏิเสธ ให้อ่านใหม่">
         <div><h3>3. พ่อแม่ยืนยัน แล้วได้เล่น</h3><p class="muted">อ่านครบ 30 นาที ได้เล่น 15 นาที หมดเวลาแล้วแอพล็อกกลับเอง</p></div></li>
     </ol>
+    <p><a class="tap" href="https://youtube.com/shorts/AR_bcoLBzHY">ดูวิธีใช้ 48 วินาที</a></p>
   </div>
 </section>
 
@@ -144,7 +170,7 @@
     <details><summary>แอพรู้ไหมว่าลูกอ่านจริง</summary><p>กล้องบอกได้แค่ว่าลูกยังนั่งอยู่หน้าเครื่อง บอกไม่ได้ว่าอ่านเข้าใจไหม พ่อแม่จึงเป็นคนตรวจและกดยืนยันทุกครั้ง</p></details>
     <details><summary>กล้องถ่ายลูกไหม ภาพไปไหน</summary><p>กล้องหน้าใช้ดูว่ามีใบหน้าอยู่หน้าเครื่องไหม ไม่ได้อัดวิดีโอ การเก็บภาพนิ่งปิดไว้ตั้งแต่แรก พ่อแม่เปิดเองได้ และแอพลบภาพเมื่อกดยืนยันหรือปฏิเสธ<br>อ่านนโยบายความเป็นส่วนตัว: <a class="tap" href="https://chikimo.github.io/playafter-privacy/#th">Android</a> · <a class="tap" href="https://chikimo.github.io/playafter-privacy/ios.html#th">iPhone</a></p></details>
     <details><summary>ลูกลบแอพหรือปิดการล็อกได้ไหม</summary><p>ทำได้ในหน้าตั้งค่าของเครื่อง ถ้าการล็อกถูกปิดไปแต่แอพยังอยู่ PlayAfter จะบอกพ่อแม่ว่าช่วงนั้นลูกใช้แอพที่ล็อกไว้นานแค่ไหน</p></details>
-    <details><summary>หน้าจอบน iPhone เหมือนในภาพไหม</summary><p>ภาพในหน้านี้มาจาก Android บน iPhone การล็อกใช้ระบบเวลาหน้าจอ (Screen Time) ของ Apple หน้าตาจึงต่างกันบ้าง แต่ขั้นตอนเหมือนกัน</p></details>
+    <details><summary>หน้าจอบน iPhone เหมือนในภาพไหม</summary><p>ภาพหน้าจอในหน้านี้มาจาก Android บน iPhone การล็อกใช้ระบบเวลาหน้าจอ (Screen Time) ของ Apple หน้าตาจึงต่างกันบ้าง แต่ขั้นตอนเหมือนกัน</p></details>
   </div>
 </section>
 
@@ -156,6 +182,7 @@
       <a class="android" href="https://play.google.com/store/apps/details?id=com.playafter.app"><img src="img/google-play-th.png" width="188" height="56" alt="ดาวน์โหลดที่ Google Play"></a>
     </div>
     <p class="stuck" role="status"></p>
+    <p><a class="tap" href="#device">ลูกใช้อีกเครื่องหนึ่ง</a></p>
   </div>
 </section>
 </main>
@@ -177,10 +204,13 @@
     a.href += '&referrer=' + encodeURIComponent(`utm_source=${source}&utm_campaign=site1`);
   for (const a of document.querySelectorAll('.ios'))
     a.href += `?pt=129696983&ct=${source}&mt=8`;
-  if (/iPhone|iPad/.test(navigator.userAgent)) document.documentElement.classList.add('is-ios');
+  const ua = navigator.userAgent;
+  // iPads call themselves Macintosh, but no Mac has a touch screen.
+  const device = /iPhone|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : 'pc';
+  document.documentElement.classList.add(`is-${device}`);
 
   // Instagram and Threads on iPhone drop App Store links; their own undocumented "extbrowser" link opens the default browser, which can.
-  const app = /Barcelona/.test(navigator.userAgent) ? 'barcelona' : /Instagram/.test(navigator.userAgent) ? 'instagram' : '';
+  const app = /Barcelona/.test(ua) ? 'barcelona' : /Instagram/.test(ua) ? 'instagram' : '';
   if (app)
     for (const a of document.querySelectorAll('.is-ios .ios')) a.href = `${app}://extbrowser/?url=${encodeURIComponent(a.href)}`;
 
@@ -193,30 +223,34 @@
         a.parentElement.nextElementSibling.textContent = 'App Store ไม่เปิดใช่ไหม\nเปิด App Store แล้วค้นคำว่า PlayAfter\nหรือแตะ ••• ที่มุมจอ แล้วเลือกเปิดในเบราว์เซอร์';
       }, 2500);
     });
+  const other = document.querySelector('.card details');
+  document.querySelector('.line').addEventListener('click', () => {
+    clearTimeout(stuck);
+    stuck = setTimeout(() => { other.open = true; }, 2500);
+  });
   document.addEventListener('visibilitychange', () => {
     clearTimeout(stuck);
     for (const p of document.querySelectorAll('.stuck')) p.textContent = '';
   });
 
-  const send = document.querySelector('.send button');
-  const status = document.querySelector('.send [role=status]');
-  const url = `${location.origin}${location.pathname}?from=${source}`;
-  send.hidden = false;
-  send.addEventListener('click', async () => {
-    status.textContent = '';
+  // LINE opens links in its own browser unless the link carries openExternalBrowser=1.
+  const link = `${location.origin}${location.pathname}?from=${source}&openExternalBrowser=1`;
+  document.querySelector('.line').href = 'https://line.me/R/share?text=' + encodeURIComponent(`ติดตั้ง PlayAfter ในเครื่องที่ลูกใช้\n${link}`);
+
+  const copied = document.querySelector('.copied');
+  document.querySelector('.copy').addEventListener('click', async () => {
+    // In-app browsers may block copying, so the link itself is the last resort.
     try {
-      if (navigator.share) return await navigator.share({ title: 'PlayAfter', url });
-    } catch (e) {
-      if (e.name === 'AbortError') return;
-    }
-    // In-app browsers may block both sharing and copying, so the link itself is the last resort.
-    try {
-      await navigator.clipboard.writeText(url);
-      status.textContent = 'คัดลอกลิงก์แล้ว วางในแชตที่เปิดจากเครื่องลูกได้';
+      await navigator.clipboard.writeText(link);
+      copied.textContent = 'คัดลอกแล้ว วางในแชตที่เปิดจากเครื่องลูกได้';
     } catch {
-      status.textContent = `เปิดลิงก์นี้ในเครื่องลูก: ${url}`;
+      copied.textContent = `เปิดลิงก์นี้ในเครื่องลูก: ${link}`;
     }
   });
+
+  // Installs from a scanned code count for the ad that brought the parent.
+  if (['metaads', 'tiktokads'].includes(source)) document.querySelector('.qr').src = `img/qr-${source}.webp`;
+  other.open = device === 'pc';
 </script>
 </body>
 </html>
